@@ -5,7 +5,7 @@
   --color-forest: #2C5745;
   --color-sand: #EBE3A7;
   --color-amber: #EB7D00;
-  --color-paper: #F6F1CB; /* tint sand yang lebih terang untuk permukaan */
+  --color-paper: #F6F1CB;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -20,11 +20,17 @@
   .panel { @apply rounded-lg border border-ink/10 bg-paper; }
   .muted { @apply text-ink/60; }
 
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors cursor-pointer disabled:opacity-50; }
-  .btn-primary { @apply btn bg-forest text-sand hover:bg-forest/90; }
-  .btn-accent { @apply btn bg-amber text-ink hover:bg-amber/90; }
-  .btn-ghost { @apply btn border border-ink/20 text-ink hover:bg-ink/5; }
-  .btn-danger { @apply btn border border-amber text-ink hover:bg-amber/20; }
+  .btn,
+  .btn-primary,
+  .btn-accent,
+  .btn-ghost,
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors cursor-pointer disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-forest text-sand hover:bg-forest/90; }
+  .btn-accent { @apply bg-amber text-ink hover:bg-amber/90; }
+  .btn-ghost { @apply border border-ink/20 text-ink hover:bg-ink/5; }
+  .btn-danger { @apply border border-amber text-ink hover:bg-amber/20; }
 
   .label { @apply mb-1 block text-sm font-medium; }
   .input { @apply w-full rounded-md border border-ink/20 bg-white/60 px-3 py-2 text-sm placeholder:text-ink/40; }

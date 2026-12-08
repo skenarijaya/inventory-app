@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #2E2910;
+  --color-forest: #2C5745;
+  --color-sand: #EBE3A7;
+  --color-amber: #EB7D00;
+  --color-paper: #F6F1CB; /* tint sand yang lebih terang untuk permukaan */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body { @apply bg-sand text-ink antialiased; }
+  :focus-visible { outline: 2px solid var(--color-amber); outline-offset: 2px; }
+  h1 { @apply text-2xl font-semibold tracking-tight; }
+  h2 { @apply text-base font-semibold; }
+}
+
+@layer components {
+  .panel { @apply rounded-lg border border-ink/10 bg-paper; }
+  .muted { @apply text-ink/60; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors cursor-pointer disabled:opacity-50; }
+  .btn-primary { @apply btn bg-forest text-sand hover:bg-forest/90; }
+  .btn-accent { @apply btn bg-amber text-ink hover:bg-amber/90; }
+  .btn-ghost { @apply btn border border-ink/20 text-ink hover:bg-ink/5; }
+  .btn-danger { @apply btn border border-amber text-ink hover:bg-amber/20; }
+
+  .label { @apply mb-1 block text-sm font-medium; }
+  .input { @apply w-full rounded-md border border-ink/20 bg-white/60 px-3 py-2 text-sm placeholder:text-ink/40; }
+  .input:focus { @apply border-forest outline-none ring-2 ring-forest/30; }
+
+  .table { @apply w-full text-left text-sm; }
+  .table th { @apply border-b border-ink/10 px-4 py-3 font-medium text-ink/60; }
+  .table td { @apply border-b border-ink/5 px-4 py-3 align-middle; }
+  .table tr:last-child td { @apply border-b-0; }
+
+  .badge { @apply inline-block rounded-full px-2 py-0.5 text-xs font-medium bg-forest/10 text-forest; }
+  .badge-low { @apply inline-block rounded-full px-2 py-0.5 text-xs font-medium bg-amber text-ink; }
+
+  .flash-error { @apply rounded-md border border-amber bg-amber/15 px-4 py-3 text-sm; }
+  .flash-ok { @apply rounded-md border border-forest/30 bg-forest/10 px-4 py-3 text-sm text-forest; }
+}
